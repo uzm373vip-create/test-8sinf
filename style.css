@@ -1,0 +1,306 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b20;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #263e6b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span, h1 span, .blue {
+    color: #39baff;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.admin-btn, .back-btn {
+    background: #263957;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+}
+
+main {
+    padding: 35px 15px;
+    min-height: 80vh;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.box {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 35px;
+    text-align: center;
+    background: linear-gradient(145deg, #101d3b, #0b1530);
+    border: 1px solid #263e6b;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.big-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.desc {
+    color: #aebbd5;
+    margin: 20px 0;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 13px 0;
+    background: #07122b;
+    color: white;
+    border: 1px solid #29416b;
+    border-radius: 12px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #39baff;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 17px;
+    margin-top: 18px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #087bdf, #32c1ff);
+    color: white;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #168dff55;
+}
+
+.main-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.quiz-top, .stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.quiz-top {
+    justify-content: space-between;
+    color: #39baff;
+}
+
+.progress {
+    height: 8px;
+    background: #263452;
+    border-radius: 20px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 5%;
+    background: #39baff;
+    transition: .4s;
+}
+
+.question-image {
+    height: 170px;
+    background: #17376b;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 80px;
+    margin: 25px 0;
+}
+
+#questionText {
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    text-align: left;
+    background: #142443;
+    color: white;
+    border: 1px solid #30466c;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #39baff;
+}
+
+.answer.correct {
+    background: #0d512f;
+    border-color: #28d879;
+    color: #8affb7;
+}
+
+.answer.wrong {
+    background: #641e2b;
+    border-color: #ff435d;
+    color: #ff9aaa;
+}
+
+.score {
+    font-size: 55px;
+    color: #39baff;
+    font-weight: bold;
+    margin: 25px;
+}
+
+#grade {
+    color: #42e99b;
+    margin: 20px;
+}
+
+.admin-stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.admin-stats div {
+    background: #17294a;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.admin-stats b {
+    display: block;
+    font-size: 24px;
+    color: #39baff;
+    margin-top: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 8px;
+    border-bottom: 1px solid #30466c;
+}
+
+th {
+    color: #39baff;
+}
+
+.question-admin {
+    margin-top: 35px;
+    padding: 20px;
+    background: #101d3b;
+    border: 1px solid #30466c;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.question-admin h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.question-item {
+    background: #17294a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.question-item button {
+    padding: 10px;
+    margin: 8px 5px 0 0;
+    border-radius: 7px;
+    color: white;
+    background: #087bdf;
+}
+
+.question-item .delete {
+    background: #c62838;
+}
+
+#loginError {
+    color: #ff5267;
+    margin: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #65799d;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 20px;
+    }
+
+    .box {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .question-image {
+        height: 130px;
+    }
+}

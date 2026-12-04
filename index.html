@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZ HISTORY TEST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">UZ <span>HISTORY</span></div>
+    <button class="admin-btn" onclick="adminOpen()">ADMIN</button>
+</header>
+
+<main>
+<section id="home" class="page active">
+    <div class="box">
+        <div class="big-icon">🏛️</div>
+        <p class="blue">BILIMINGIZNI SINAB KO‘RING</p>
+        <h1>O‘ZBEKISTON <span>TARIXI</span></h1>
+        <p class="desc">8-sinf uchun 20 ta tarixiy savol</p>
+        <input id="ism" placeholder="Ismingiz">
+        <input id="familya" placeholder="Familiyangiz">
+        <button class="main-btn" onclick="startTest()">TESTNI BOSHLASH →</button>
+    </div>
+</section>
+
+<section id="quiz" class="page">
+    <div class="box">
+        <div class="quiz-top">
+            <b>UZ HISTORY</b>
+            <b id="counter">1 / 20</b>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="questionImage" class="question-image">🏛️</div>
+        <p class="blue" id="questionNumber"></p>
+        <h2 id="questionText"></h2>
+        <div id="answers" class="answers"></div>
+        <div class="stats">
+            <span>✅ <b id="correctCount">0</b></span>
+            <span>❌ <b id="wrongCount">0</b></span>
+        </div>
+        <button id="nextBtn" class="main-btn" onclick="nextQuestion()" disabled>KEYINGI SAVOL →</button>
+    </div>
+</section>
+
+<section id="result" class="page">
+    <div class="box">
+        <div class="big-icon">🏆</div>
+        <h1>NATIJANGIZ</h1>
+        <div class="score" id="score">0/20</div>
+        <h2 id="grade"></h2>
+        <div class="stats">
+            <span>✅ To‘g‘ri: <b id="rightResult"></b></span>
+            <span>❌ Xato: <b id="wrongResult"></b></span>
+        </div>
+        <p id="studentName"></p>
+        <button class="main-btn" onclick="location.reload()">QAYTA TOPSHIRISH</button>
+    </div>
+</section>
+
+<section id="admin" class="page">
+    <div class="box">
+        <div id="adminLogin">
+            <div class="big-icon">🔐</div>
+            <h1>ADMIN PANEL</h1>
+            <input id="adminUsername" placeholder="Login">
+            <input id="adminPassword" type="password" placeholder="Parol">
+            <button class="main-btn" onclick="adminLogin()">KIRISH</button>
+            <p id="loginError"></p>
+        </div>
+
+        <div id="adminDashboard" style="display:none">
+            <h1>ADMIN PANEL</h1>
+            <p class="desc">O‘quvchilar natijalari</p>
+            <div class="admin-stats">
+                <div>O‘quvchilar <b id="totalStudents">0</b></div>
+                <div>O‘rtacha ball <b id="averageScore">0</b></div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ism-familiya</th>
+                            <th>To‘g‘ri</th>
+                            <th>Xato</th>
+                            <th>Baho</th>
+                            <th>Vaqt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </div>
+
+            <div class="question-admin">
+                <h2>📚 SAVOLLARNI BOSHQARISH</h2>
+                <input id="newQuestion" placeholder="Savol matni">
+                <input id="newImage" placeholder="Emoji (🏛️)">
+                <input id="option1" placeholder="1-variant">
+                <input id="option2" placeholder="2-variant">
+                <input id="option3" placeholder="3-variant">
+                <select id="rightAnswer">
+                    <option value="0">1-variant to‘g‘ri</option>
+                    <option value="1">2-variant to‘g‘ri</option>
+                    <option value="2">3-variant to‘g‘ri</option>
+                </select>
+                <button class="main-btn" onclick="addQuestion()">SAVOLNI SAQLASH</button>
+                <button class="back-btn" onclick="clearForm()">TOZALASH</button>
+                <div id="questionList"></div>
+            </div>
+            <button class="back-btn" onclick="adminLogout()">ADMIN PANELDAN CHIQISH</button>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>© 2026 UZ HISTORY TEST</footer>
+<script src="script.js"></script>
+</body>
+</html>
